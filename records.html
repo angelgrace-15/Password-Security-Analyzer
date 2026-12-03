@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Saved accounts - Password Security Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Password<span class="brand-light">Checker</span></span></a>
+  <nav><a href="index.html">Analyzer</a><a href="generator.html">Generator</a><a href="save.html">Save</a><a href="records.html" class="active">Records</a></nav>
+</header>
+<main class="page wide">
+  <section class="panel">
+    <div class="panel-heading"><div class="panel-icon blue-icon">&#8801;</div><h2>Saved accounts</h2></div>
+
+<label class="visually-hidden" for="searchBox">Search by website or username</label>
+<div class="search-wrap"><input type="text" id="searchBox" placeholder="Search by website or username" autocomplete="off"></div>
+<div class="table-wrap"><table>
+  <thead><tr><th>Website / app</th><th>Username</th><th>Password</th><th>Actions</th></tr></thead>
+  <tbody id="recordsBody"><tr><td colspan="4">No accounts saved yet.</td></tr></tbody>
+</table></div>
+  </section>
+</main>
+<footer><p>&copy; AGCoreServices</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>

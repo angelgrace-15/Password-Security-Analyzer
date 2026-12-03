@@ -3,171 +3,161 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Password Security Analyzer</title>
+  <title>PassGuard - Check, create and keep track of passwords</title>
+  <meta name="description" content="Test how strong a password is, generate a stronger one, and keep practice accounts in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <a class="brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>Password<span class="brand-light">Checker</span></span>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 5a2.5 2.5 0 0 1 1.2 4.7V15h-2.4v-3.3A2.5 2.5 0 0 1 12 7Z"/></svg>
+      PassGuard
     </a>
-    <nav>
-      <a href="#analyzer">Analyzer</a>
-      <a href="#generator">Generator</a>
-      <a href="#saveBox">Save</a>
-      <a href="#records">Records</a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="analyzer.html">Analyzer</a>
+      <a href="generator.html">Generator</a>
+      <a href="vault.html">Vault</a>
     </nav>
-  </header>
+  </div>
+</header>
 
-  <main>
-
-      <div class="tools-grid">
-
-      <section class="panel analyzer-panel" id="analyzer">
-        <div class="panel-heading">
-          <div class="panel-icon purple-icon">&#10003;</div>
-          <h2>Password analyzer</h2>
+<main>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Let&rsquo;s make your passwords stronger.</h1>
+        <p>Test a password, create a better one, and keep practice accounts in one place. Everything stays in your browser.</p>
+        <div class="hero-buttons">
+          <a class="button button-primary" href="analyzer.html">Check a password</a>
+          <a class="button button-outline" href="generator.html">Create a new one</a>
         </div>
-
-        <label for="passwordInput">Password</label>
-        <div class="input-row">
-          <input type="password" id="passwordInput" placeholder="Type a password to test" autocomplete="off" spellcheck="false">
-          <button type="button" id="toggleBtn" class="button button-muted">Show</button>
-          <button type="button" id="analyzerCopyBtn" class="button button-muted">Copy</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="hero-shield" viewBox="0 0 200 220"><path d="M100 10 20 40v62c0 50 34 90 80 108 46-18 80-58 80-108V40L100 10Z" fill="#6b58d5"/><path d="M100 26 36 50v52c0 41 27 74 64 90 37-16 64-49 64-90V50l-64-24Z" fill="#8a7ae3"/><path d="m66 108 24 24 46-50" fill="none" stroke="#ffffff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div class="example-box">
+          <p class="example-label">Example result</p>
+          <div class="example-password">river-Candle-48!</div>
+          <div class="example-bar"><span></span><span></span><span></span><span></span></div>
+          <div class="example-result"><strong>Very strong</strong><span>Would take centuries to guess</span></div>
         </div>
-
-        <div class="strength-summary">
-          <span>Strength level</span>
-          <strong id="strengthText">None</strong>
-        </div>
-        <div class="bar" id="strengthBar">
-          <span></span><span></span><span></span><span></span>
-        </div>
-
-        <div class="crack-time">
-          <span>Estimated time to crack</span>
-          <strong id="crackTime">-</strong>
-        </div>
-
-        <h3>Password rules</h3>
-        <ul class="rules-grid" id="rulesList">
-          <li id="ruleLength">At least 8 characters</li>
-          <li id="ruleUpper">Has an uppercase letter (A-Z)</li>
-          <li id="ruleLower">Has a lowercase letter (a-z)</li>
-          <li id="ruleNumber">Has a number (0-9)</li>
-          <li id="ruleSpecial">Has a special character</li>
-        </ul>
-
-        <div class="suggestions">
-          <h3>Tips</h3>
-          <ul id="warningsList">
-            <li>Type a password to see tips.</li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="panel generator-panel" id="generator">
-        <div class="panel-heading">
-          <div class="panel-icon green-icon">&#8635;</div>
-          <h2>Password generator</h2>
-        </div>
-
-        <label for="generatedPassword">Generated password</label>
-        <div class="input-row">
-          <input type="text" id="generatedPassword" readonly placeholder="Click generate" autocomplete="off" spellcheck="false">
-          <button type="button" id="copyBtn" class="button button-muted">Copy</button>
-        </div>
-
-        <label for="lengthInput">Length</label>
-        <div class="stepper">
-          <button type="button" id="lengthMinus" class="button button-muted" aria-label="Decrease length">&minus;</button>
-          <input type="number" id="lengthInput" min="6" max="32" value="12">
-          <button type="button" id="lengthPlus" class="button button-muted" aria-label="Increase length">+</button>
-          <span class="stepper-hint">6 to 32</span>
-        </div>
-
-        <h3>Characters</h3>
-        <div class="options">
-          <label class="option"><input type="checkbox" id="optUpper" checked>Uppercase letters</label>
-          <label class="option"><input type="checkbox" id="optNumbers" checked>Numbers</label>
-          <label class="option"><input type="checkbox" id="optSymbols" checked>Symbols</label>
-        </div>
-
-        <div class="button-row">
-          <button type="button" id="generateBtn" class="button button-primary">Generate</button>
-          <button type="button" id="useBtn" class="button button-outline">Test this password</button>
-        </div>
-      </section>
-
+      </div>
     </div>
+  </section>
 
-    <div class="records-grid">
-
-      <section class="panel save-panel" id="saveBox">
-        <div class="panel-heading">
-          <div class="panel-icon orange-icon">+</div>
-          <h2>Save an account</h2>
-        </div>
-
-        <form id="saveForm">
-          <label for="siteName">Website or app name</label>
-          <input type="text" id="siteName" placeholder="e.g. Facebook" autocomplete="off" required>
-
-          <label for="username">Username</label>
-          <input type="text" id="username" placeholder="e.g. user123" autocomplete="off" required>
-
-          <label for="demoPassword">Demo password</label>
-          <input type="password" id="demoPassword" placeholder="Enter a demo password" autocomplete="new-password" required>
-
-          <button type="submit" id="saveBtn" class="button button-primary">Save</button>
-        </form>
-      </section>
-
-      <section class="panel records-panel" id="records">
-        <div class="panel-heading">
-          <div class="panel-icon blue-icon">&#8801;</div>
-          <h2>Saved accounts</h2>
-        </div>
-
-        <label class="visually-hidden" for="searchBox">Search by website or username</label>
-        <div class="search-wrap">
-          <input type="text" id="searchBox" placeholder="Search by website or username" autocomplete="off">
-        </div>
-
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Website / app</th>
-                <th>Username</th>
-                <th>Password</th>
-                <th>Actions</th>
-              </tr>
-            </thead>
-            <tbody id="recordsBody">
-              <tr>
-                <td colspan="4">No accounts saved yet.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
+  <section class="saved-summary" aria-label="Your saved accounts">
+    <div class="container saved-summary-inner">
+      <span><strong id="statSaved">0</strong> accounts saved</span>
+      <span><strong id="statReused">0</strong> sharing a password with another account</span>
     </div>
-  </main>
+  </section>
 
-  <footer>
-    <a class="brand" href="#">
-      <span class="brand-mark">P</span>
-      <span>Password<span class="brand-light">Checker</span></span>
-    </a>
+  <section class="section">
+    <div class="container reveal">
+      <div class="section-intro">
+        <h2>Start here</h2>
+        <p>Three steps. Each one takes you straight to the right page.</p>
+      </div>
+      <ol class="steps">
+        <li><a class="step-link" href="analyzer.html"><span class="step-number">1</span><h3>Test</h3><p>Type a password you use now and read the tips.</p></a></li>
+        <li><a class="step-link" href="generator.html"><span class="step-number">2</span><h3>Replace</h3><p>If the result is Weak or Medium, make a stronger one.</p></a></li>
+        <li><a class="step-link" href="vault.html"><span class="step-number">3</span><h3>Save</h3><p>Keep practice accounts in the vault and spot repeats.</p></a></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container reveal">
+      <div class="section-intro">
+        <h2>How to use each tool</h2>
+        <p>Pick the page that fits what you need right now.</p>
+      </div>
+      <ul class="tool-list">
+        <li><a class="tool-link" href="analyzer.html">
+          <h3>Analyzer</h3>
+          <p>Use it when you want to know if a password is good enough. It shows the strength, how long it might take to guess, and what to change.</p>
+          <span class="tool-action">Open analyzer</span>
+        </a></li>
+        <li><a class="tool-link" href="generator.html">
+          <h3>Generator</h3>
+          <p>Use it when you need a new password. Choose random characters or an easy-to-remember passphrase, then copy it.</p>
+          <span class="tool-action">Open generator</span>
+        </a></li>
+        <li><a class="tool-link" href="vault.html">
+          <h3>Vault</h3>
+          <p>Use it to practise keeping accounts. Save, search, edit or delete them, and see which passwords you used more than once.</p>
+          <span class="tool-action">Open vault</span>
+        </a></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container reveal">
+      <div class="section-intro"><h2>Quick habits</h2></div>
+      <ul class="habits">
+        <li><h3>One per account</h3><p>If one site leaks your password, the others stay safe.</p></li>
+        <li><h3>Longer is better</h3><p>Aim for 12 characters or more.</p></li>
+        <li><h3>Skip personal details</h3><p>Names and birthdays are easy to guess.</p></li>
+        <li><h3>Mix it up</h3><p>Capitals, small letters, numbers and symbols all help.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container reveal">
+      <div class="section-intro"><h2>Questions</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Is my password sent anywhere?</summary>
+          <p>No. Everything is checked inside your browser. Nothing is uploaded to a server.</p>
+        </details>
+        <details>
+          <summary>Where are saved accounts kept?</summary>
+          <p>In this browser only, as plain text. Anyone using the same device could read them, so save made-up passwords.</p>
+        </details>
+        <details>
+          <summary>Is the time to crack exact?</summary>
+          <p>No. It is a simple estimate for learning. Real attackers and real sites behave differently.</p>
+        </details>
+        <details>
+          <summary>What is a passphrase?</summary>
+          <p>A few random words joined together, like river-Candle-48. It is easier to remember than random characters.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-tight">
+    <div class="container reveal">
+      <div class="notice">
+        <h3>Before you start</h3>
+        <p>This is a learning project. Use made-up passwords in the vault, never your real ones.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
     <p>&copy; AGCoreServices</p>
-  </footer>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="analyzer.html">Analyzer</a>
+      <a href="generator.html">Generator</a>
+      <a href="vault.html">Vault</a>
+    </nav>
+  </div>
+</footer>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="script.js"></script>
+<script src="storage.js"></script>
+<script src="menu.js"></script>
+<script src="home.js"></script>
 </body>
 </html>

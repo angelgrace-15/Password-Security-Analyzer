@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vault - PassGuard</title>
+  <meta name="description" content="Save, search, edit and delete practice accounts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 5a2.5 2.5 0 0 1 1.2 4.7V15h-2.4v-3.3A2.5 2.5 0 0 1 12 7Z"/></svg>
+      PassGuard
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="analyzer.html">Analyzer</a>
+      <a href="generator.html">Generator</a>
+      <a href="vault.html" aria-current="page">Vault</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <h1>Vault</h1>
+      <p>Save practice accounts, search them, and see which passwords are strong.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="notice notice-demo">
+      <h3>Demo passwords only</h3>
+      <p>Saved accounts are kept as plain text in this browser. Anyone using this device could read them, so use made-up passwords.</p>
+    </div>
+
+    <div class="vault-grid">
+      <section class="panel" id="addSection" aria-labelledby="formTitle">
+        <h2 id="formTitle">Add an account</h2>
+        <form id="accountForm" autocomplete="off">
+          <label for="siteInput">Website</label>
+          <input type="text" id="siteInput">
+          <label for="usernameInput">Username</label>
+          <input type="text" id="usernameInput">
+          <label for="passwordInput">Password</label>
+          <input type="text" id="passwordInput">
+          <div class="button-row">
+            <button type="submit" class="button button-primary" id="saveButton">Save account</button>
+            <button type="button" class="button button-outline" id="cancelButton" hidden>Cancel</button>
+          </div>
+          <p class="message" id="formMessage" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section aria-labelledby="savedTitle">
+        <h2 id="savedTitle">Saved accounts</h2>
+        <p class="health-text" id="healthText" aria-live="polite"></p>
+        <div class="vault-tools">
+          <input type="text" id="searchBox" placeholder="Search by website or username" aria-label="Search accounts">
+          <button type="button" class="button button-outline button-small" id="exportButton">Export</button>
+          <button type="button" class="button button-outline button-small delete-button" id="clearButton">Clear all</button>
+        </div>
+        <div class="account-list" id="accountList"></div>
+      </section>
+    </div>
+
+    <div class="next-step">
+      <p>Next step: test one of your saved passwords.</p>
+      <a class="button button-outline" href="analyzer.html">Go to the analyzer</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; AGCoreServices</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="analyzer.html">Analyzer</a>
+      <a href="generator.html">Generator</a>
+      <a href="vault.html">Vault</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="storage.js"></script>
+<script src="strength.js"></script>
+<script src="menu.js"></script>
+<script src="vault.js"></script>
+</body>
+</html>

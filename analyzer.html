@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Analyzer - PassGuard</title>
+  <meta name="description" content="Check how strong a password is and get tips to improve it.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Manrope:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Zm0 5a2.5 2.5 0 0 1 1.2 4.7V15h-2.4v-3.3A2.5 2.5 0 0 1 12 7Z"/></svg>
+      PassGuard
+    </a>
+    <button type="button" class="menu-toggle" id="menuToggle" aria-controls="siteNav" aria-expanded="false">Menu</button>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="analyzer.html" aria-current="page">Analyzer</a>
+      <a href="generator.html">Generator</a>
+      <a href="vault.html">Vault</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-head">
+    <div class="container">
+      <h1>Analyzer</h1>
+      <p>Type a password to see how strong it is and what to improve.</p>
+    </div>
+  </section>
+
+  <div class="container page-body">
+    <div class="tool-grid">
+      <section class="panel" aria-labelledby="checkTitle">
+        <h2 id="checkTitle">Your password</h2>
+        <label for="passwordInput">Password to check</label>
+        <div class="input-row">
+          <input type="password" id="passwordInput" autocomplete="off">
+          <button type="button" class="button button-outline" id="showButton">Show</button>
+        </div>
+        <p class="field-hint">Checked in your browser. Nothing is sent anywhere.</p>
+        <ul class="rule-list" aria-label="Password rules">
+          <li id="ruleLength">At least 8 characters</li>
+          <li id="ruleUpper">A capital letter</li>
+          <li id="ruleLower">A small letter</li>
+          <li id="ruleNumber">A number</li>
+          <li id="ruleSpecial">A special character</li>
+        </ul>
+      </section>
+
+      <section class="panel" aria-labelledby="resultTitle" aria-live="polite">
+        <h2 id="resultTitle">Result</h2>
+        <p class="strength-label" id="strengthLabel">Nothing to check yet</p>
+        <div class="strength-bar" id="strengthBar"><span></span><span></span><span></span><span></span></div>
+        <p class="crack-time" id="crackTime">Type a password to see how long it might take to guess.</p>
+        <h3 class="tips-title">Tips</h3>
+        <ul class="tips" id="tipsList"><li>Your tips will appear here.</li></ul>
+        <div class="button-row">
+          <a class="button button-primary" href="generator.html">Create a stronger one</a>
+        </div>
+      </section>
+    </div>
+
+    <div class="next-step">
+      <p>Next step: make a new password you can trust.</p>
+      <a class="button button-outline" href="generator.html">Go to the generator</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p>&copy; AGCoreServices</p>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="analyzer.html">Analyzer</a>
+      <a href="generator.html">Generator</a>
+      <a href="vault.html">Vault</a>
+    </nav>
+  </div>
+</footer>
+
+<script src="storage.js"></script>
+<script src="strength.js"></script>
+<script src="menu.js"></script>
+<script src="analyzer.js"></script>
+</body>
+</html>

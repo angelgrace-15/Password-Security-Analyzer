@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Save an account - Password Security Analyzer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">P</span><span>Password<span class="brand-light">Checker</span></span></a>
+  <nav><a href="index.html">Analyzer</a><a href="generator.html">Generator</a><a href="save.html" class="active">Save</a><a href="records.html">Records</a></nav>
+</header>
+<main class="page">
+  <section class="panel">
+    <div class="panel-heading"><div class="panel-icon orange-icon">+</div><h2>Save an account</h2></div>
+
+<form id="saveForm">
+  <label for="siteName">Website or app name</label>
+  <input type="text" id="siteName" placeholder="e.g. Facebook" autocomplete="off" required>
+  <label for="username">Username</label>
+  <input type="text" id="username" placeholder="e.g. user123" autocomplete="off" required>
+  <label for="demoPassword">Demo password</label>
+  <input type="password" id="demoPassword" placeholder="Enter a demo password" autocomplete="new-password" required>
+  <button type="submit" id="saveBtn" class="button button-primary">Save</button>
+</form>
+<p class="hint">View your saved accounts on the <a href="records.html">Records</a> page.</p>
+  </section>
+</main>
+<footer><p>&copy; AGCoreServices</p></footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="script.js"></script>
+</body>
+</html>
